@@ -106,6 +106,31 @@ figure {
 
 .figure-image { display: block; }
 
+.contributions-intro {
+  max-width: 67ch;
+  margin: .85rem 0 0;
+}
+
+.contributions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 1.2rem 1.65rem;
+  margin-top: 1.3rem;
+}
+
+.contribution {
+  border-top: 1px solid var(--line);
+  padding-top: .8rem;
+}
+
+.contribution h3 {
+  margin: 0;
+  font-size: 1.08rem;
+  line-height: 1.35;
+}
+
+.contribution p { margin: .55rem 0 0; }
+
 img, video {
   display: block;
   width: 100%;

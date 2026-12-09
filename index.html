@@ -21,6 +21,7 @@
       <nav class="actions" aria-label="Project links">
         <a class="button primary" href="https://arxiv.org/abs/2611.27397">Read on arXiv</a>
         <a class="button" href="https://arxiv.org/pdf/2611.27397v2">PDF</a>
+        <a class="button" href="#contributions">Contributions</a>
         <a class="button" href="#demo">Demo</a>
         <a class="button" href="#citation">Cite</a>
       </nav>
@@ -34,6 +35,25 @@
         </a>
         <figcaption>Figure 1 from <a href="https://arxiv.org/pdf/2611.27397v2#page=1">the paper</a>. The shared Transformer produces eight 64-dimensional slots. Target-specific decoders recover editable native parameters.</figcaption>
       </figure>
+    </section>
+
+    <section id="contributions" aria-labelledby="contributions-title">
+      <h2 id="contributions-title">Research contributions</h2>
+      <p class="contributions-intro">We train AnyBodyCodec on paired body-model fits of the same person in the same motion frame. The shared representation supports both editable body-model outputs and motion commands for a humanoid policy.</p>
+      <div class="contributions-grid">
+        <div class="contribution">
+          <h3>Native body-model conversion</h3>
+          <p>Model-specific encoders and a shared Transformer map pose and body proportions into eight 64-dimensional slots. A target decoder reads those slots to predict editable parameters for MHR, SMPL-X, or SOMA. The 1.09M-parameter codec supports nine routes in one forward pass per conversion. Across the six cross-format directions, the mean joint error relative to the input skeletons was 16.80 mm.</p>
+        </div>
+        <div class="contribution">
+          <h3>Extension to ANNY</h3>
+          <p>We add ANNY by training its encoder and decoder while freezing the original codec. The new interfaces support ANNY self-reconstruction and conversion in both directions with each base format. Extensions of the aligned and unpaired codecs yielded similar joint reconstruction errors. Under the same frozen policy, the aligned extension produced actions closer to the SMPL-X reference.</p>
+        </div>
+        <div class="contribution">
+          <h3>One policy across three input formats</h3>
+          <p>A single policy trained from scratch reads windows of frozen slots along with robot-relative root commands and robot observations. In simulation, it completed 181 of 351 motions in all three input formats. In separate qualitative trials, a controller trained on 160 hours of motion data drove a physical Unitree G1 through three camera-based perception front ends.</p>
+        </div>
+      </div>
     </section>
 
     <section id="demo" aria-labelledby="demo-title">
