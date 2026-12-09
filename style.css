@@ -106,11 +106,13 @@ figure {
 
 .figure-image { display: block; }
 
-img {
+img, video {
   display: block;
   width: 100%;
   height: auto;
 }
+
+.demo-video { max-width: 60rem; }
 
 figcaption {
   margin-block-start: .65rem;
