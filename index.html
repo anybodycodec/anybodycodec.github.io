@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AnyBodyCodec learns a shared motion representation for native body-model conversion, extension to new formats, and humanoid control.">
+  <meta name="citation_title" content="AnyBodyCodec: A Shared Native Interface for Body-Model Conversion, Extension, and Humanoid Control">
+  <meta name="citation_author" content="Qianxing Li">
+  <meta name="citation_author" content="Rongpeng Su">
+  <meta name="citation_publication_date" content="2026/12/07">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2611.27397v2">
+  <title>AnyBodyCodec: A Shared Native Interface for Body-Model Conversion, Extension, and Humanoid Control</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header class="hero">
+      <h1><strong>AnyBodyCodec</strong><span>A Shared Native Interface for Body-Model Conversion, Extension, and Humanoid Control</span></h1>
+      <p class="authors">Qianxing Li<sup>1,2</sup> <span>and</span> Rongpeng Su<sup>1,3</sup></p>
+      <p class="affiliations"><span><sup>1</sup> Delta Intelligence</span> <span><sup>2</sup> China University of Geosciences (Beijing)</span> <span><sup>3</sup> University of Science and Technology of China</span></p>
+      <nav class="actions" aria-label="Paper links">
+        <a class="button primary" href="https://arxiv.org/abs/2611.27397">Read on arXiv</a>
+        <a class="button" href="https://arxiv.org/pdf/2611.27397v2">PDF</a>
+        <a class="button" href="#citation">Cite</a>
+      </nav>
+    </header>
+
+    <section class="overview" aria-labelledby="overview-title">
+      <h2 id="overview-title">Method overview</h2>
+      <figure>
+        <a class="figure-image" href="assets/method-overview.png" aria-label="Open the full-size method diagram">
+          <img src="assets/method-overview.png" width="2032" height="584" alt="Model-specific tokenizers feed MHR, SMPL-X, and SOMA parameters into a shared Transformer. Target decoders read the resulting slots, then Kabsch alignment places the recovered joints in world coordinates.">
+        </a>
+        <figcaption>Figure 1 from <a href="https://arxiv.org/pdf/2611.27397v2#page=1">the paper</a>. The shared Transformer produces eight 64-dimensional slots. Target-specific decoders recover editable native parameters.</figcaption>
+      </figure>
+    </section>
+
+    <section class="reading" aria-labelledby="abstract">
+      <h2 id="abstract">Abstract</h2>
+      <p>MHR, SMPL-X, and SOMA describe human motion with different native parameters. AnyBodyCodec learns a shared set of latent slots from paired fits and converts pose and body proportions between these formats in a single forward pass. Additional interfaces can be trained with the shared core frozen, as demonstrated with ANNY.</p>
+      <p>On an RTX 4090, median single-frame pose conversion took 7.43–7.67 ms before world alignment across three measured routes, a 5.59–6.49× speedup over the corresponding official tools. A single policy trained on frozen slots achieved 60.78% pooled full-sequence success across the three input formats in simulation. A separate controller drove a physical Unitree G1 through three visual front ends in qualitative teleoperation trials.</p>
+    </section>
+
+    <section class="reading" aria-labelledby="citation">
+      <h2 id="citation">Citation</h2>
+      <pre><code>@misc{li2026anybodycodec,
+  title = {{AnyBodyCodec}: A Shared Native Interface for Body-Model Conversion, Extension, and Humanoid Control},
+  author = {Li, Qianxing and Su, Rongpeng},
+  year = {2026},
+  eprint = {2611.27397v2},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.RO},
+  url = {https://arxiv.org/abs/2611.27397v2}
+}</code></pre>
+    </section>
+  </main>
+</body>
+</html>

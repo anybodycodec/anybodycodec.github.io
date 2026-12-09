@@ -1,0 +1,136 @@
+:root {
+  color-scheme: light;
+  --paper: #fcfbf6;
+  --ink: #182821;
+  --muted: #4a5e54;
+  --accent: #235747;
+  --line: #cfd8cf;
+  background-color: var(--paper);
+  color: var(--ink);
+  font: 100%/1.65 system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body { margin: 0; }
+
+main {
+  width: min(72rem, calc(100% - 2 * clamp(1rem, 4vw, 3rem)));
+  margin-inline: auto;
+  padding-block: clamp(3.1rem, 7vw, 6rem) 4rem;
+}
+
+a { color: var(--accent); }
+
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.hero { text-align: center; }
+
+h1, h2 {
+  margin: 0;
+  font-family: Georgia, serif;
+  font-weight: 500;
+  line-height: 1.12;
+}
+
+h1 strong {
+  display: block;
+  letter-spacing: -.06em;
+  font-size: clamp(2.65rem, 8.1vw, 6.1rem);
+  font-weight: inherit;
+}
+
+h1 span {
+  display: block;
+  max-width: 24em;
+  margin: .45em auto 0;
+  font-size: clamp(1.25rem, 3.2vw, 2.05rem);
+  line-height: 1.23;
+  text-wrap: balance;
+}
+
+h2 { font-size: clamp(1.65rem, 3.4vw, 2.2rem); }
+
+.authors { margin: 1.4rem 0 .35rem; }
+
+.authors span, .affiliations, figcaption { color: var(--muted); }
+
+.affiliations, .actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.affiliations {
+  margin: 0;
+  gap: .2rem 1rem;
+  font-size: .88rem;
+}
+
+.actions {
+  margin-top: 1.6rem;
+  gap: .65rem;
+}
+
+.button {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: .45rem 1rem;
+  font-size: .9rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.button:hover { background-color: #e9f0e9; }
+
+.primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+
+.primary:hover { background-color: #194536; }
+
+section { margin-block-start: clamp(2.5rem, 6vw, 4.25rem); }
+
+figure {
+  margin: 1rem 0 0;
+  padding: clamp(.55rem, 2vw, 1.15rem);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.figure-image { display: block; }
+
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+figcaption {
+  margin-block-start: .65rem;
+  font-size: .88rem;
+}
+
+.reading {
+  max-width: 51rem;
+  margin-inline: auto;
+}
+
+.reading p { margin: .85rem 0 0; }
+
+pre {
+  margin-block: 1rem 0;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #f2f5ef;
+  font-size: .85rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
